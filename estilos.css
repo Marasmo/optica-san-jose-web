@@ -1,0 +1,771 @@
+/* ESTILOS PERSONALIZADOS - CENTRO ÓPTICO SAN JOSÉ */
+
+/* 1. CORRECCIÓN: El scroll suave va aquí arriba, fuera del body */
+html {
+    scroll-behavior: smooth; 
+}
+
+/* Reset básico */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Variables de Colores extraídos de tu logo */
+:root {
+    --color-azul: #2A3890; /* Azul del texto "SAN JOSÉ" */
+    --color-rojo: #E61818; /* Rojo de la línea y el ojo */
+    --color-gris-claro: #f4f4f4;
+}
+
+.container {
+    width: 90%;
+    max-width: 1300px; 
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* Encabezado */
+header {
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid var(--color-rojo); 
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 0; 
+}
+
+/* Ajuste del Logo */
+.marca-enlace {
+    display: flex;
+    align-items: center; 
+    text-decoration: none; 
+}
+
+.marca-icono {
+    height: 55px; 
+    width: auto;
+    margin-right: 15px; 
+}
+
+.logo-full img {
+    height: 85px; 
+    width: auto;  
+    display: block; 
+    transition: transform 0.3s ease;
+}
+
+.logo-full img:hover {
+    transform: scale(1.02); 
+}
+
+/* Estilo para el Menú PC */
+.menu-zona {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end; 
+    padding-left: 40px; 
+}
+
+.menu-zona ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-zona ul li {
+    margin-left: 20px;
+}
+
+nav a { 
+    text-decoration: none; 
+    color: #333; 
+    font-weight: 500; 
+    transition: color 0.3s;
+    font-family: 'Montserrat', sans-serif;
+}
+
+nav a:hover {
+    color: var(--color-azul); 
+}
+
+/* Botón del menú (Agendar Cita) PC */
+.btn-cita {
+    background: var(--color-rojo);
+    color: #fff !important; 
+    padding: 10px 20px;
+    border-radius: 50px; 
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(230, 24, 24, 0.3);
+    transition: transform 0.2s;
+}
+
+.btn-cita:hover {
+    background: #c41212; 
+    transform: scale(1.05); 
+}
+
+/* Cuando un enlace tiene la clase "actual" en PC */
+nav a.actual {
+    color: var(--color-azul); 
+    font-weight: 800;        
+    position: relative;      
+}
+
+nav a.actual::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--color-azul);
+    border-radius: 2px;
+}
+
+/* --- VERSIÓN MÓVIL OPTIMIZADA (Menú Compacto) --- */
+@media (max-width: 900px) {
+    
+    .header-content {
+        flex-direction: column; 
+        gap: 10px; /* Reducimos el espacio vertical */
+        padding: 10px 0; /* Header más delgado */
+    }
+
+    .logo-full {
+        width: 100%;             
+        display: flex;           
+        justify-content: center; 
+        align-items: center;
+    }
+    
+    .logo-full img {
+        height: 65px; /* Logo un pelín más chico para ganar espacio */
+    }
+
+    .menu-zona {
+        width: 100%; 
+        padding: 0 5px; 
+    }
+
+    .menu-zona ul {
+        flex-wrap: wrap;         
+        justify-content: center; 
+        gap: 6px; /* 2. CORRECCIÓN: Menos espacio entre botones */
+        width: 100%;
+    }
+
+    .menu-zona ul li {
+        margin: 0; 
+    }
+
+    /* 3. CORRECCIÓN: Botones "Petite" (Más pequeños) */
+    .menu-zona a {
+        display: block;
+        padding: 5px 12px;       /* Mucho más compacto */
+        background-color: #f0f2f5; 
+        border-radius: 15px;     /* Bordes menos exagerados */
+        font-size: 0.8rem;       /* Letra más pequeña y fina */
+        color: #555;             
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+
+    .menu-zona a:active {
+        background-color: #e0e0e0;
+    }
+
+    /* Estilo botón activo en móvil */
+    .menu-zona a.actual {
+        background-color: var(--color-azul);
+        color: white !important; 
+        box-shadow: none; /* Quitamos sombra para que sea más plano y limpio */
+    }
+    
+    nav a.actual::after {
+        display: none; 
+    }
+
+    /* Botón Contacto Móvil */
+    .btn-cita {
+        background-color: var(--color-rojo) !important;
+        color: white !important;
+        padding: 5px 15px !important; /* También lo hacemos compacto */
+    }
+}
+
+/* Hero Section (Portada) */
+.hero {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('portada.png'); /* Asegúrate del nombre */
+    background-size: cover;    
+    background-position: center; 
+    background-repeat: no-repeat;
+    
+    height: 80vh; 
+    display: flex;
+    align-items: center; 
+    justify-content: flex-start; 
+    color: white; 
+    text-align: left; 
+    padding-left: 5%; 
+}
+
+.hero h1 {
+    font-size: 3.5rem; 
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+    max-width: 700px; 
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.btn-primary {
+    background: #fff;
+    color: var(--color-azul);
+    padding: 12px 35px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.btn-primary:hover { 
+    background: var(--color-rojo); 
+    color: white;
+}
+
+/* Secciones Generales */
+.section { padding: 80px 0; }
+.bg-light { background: var(--color-gris-claro); }
+
+h2 { 
+    color: var(--color-azul); 
+    margin-bottom: 40px; 
+    text-align: center;
+    font-size: 2.2rem;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--color-rojo);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+h3 { color: var(--color-azul); margin-bottom: 15px; }
+
+/* Contacto */
+.contacto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 50px;
+    margin-top: 20px;
+}
+
+.info-contacto h3 {
+    color: var(--color-azul);
+    margin-bottom: 20px;
+}
+
+.lista-datos {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.lista-datos li {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    color: #444;
+    display: flex;
+    align-items: center; 
+}
+
+.lista-datos i {
+    color: var(--color-rojo); 
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+.mapa-container {
+    width: 100%;       /* Asegura que el contenedor ocupe todo el espacio */
+    overflow: hidden;  /* Si algo sobra, lo corta (seguridad extra) */
+    border-radius: 15px; /* Bordes redondeados al contenedor */
+}
+
+/* 2. El Iframe de Google Maps */
+.mapa-container iframe {
+    width: 100% !important;  /* ¡LA CLAVE! Fuerza el ancho al 100% de la pantalla */
+    height: 450px;           /* Una buena altura para ver las calles */
+    border: 0;               /* Quita bordes feos */
+    display: block;          /* Elimina espacios extraños abajo */
+    border-radius: 15px;     /* Bordes redondeados al mapa */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra elegante */
+}
+
+/* Ajuste específico para celulares muy pequeños */
+@media (max-width: 768px) {
+    .mapa-container iframe {
+        height: 350px; /* Un poco menos alto en celular para que no ocupe toda la pantalla */
+    }
+}
+
+.formulario-container {
+    background: #f9f9f9; 
+    padding: 10px; 
+    border-radius: 15px;
+    border: 1px solid #eee;
+    overflow: hidden; 
+}
+
+.google-form-wrapper iframe {
+    width: 100% !important; 
+    border-radius: 10px;    
+    min-height: 500px;      
+}
+
+/* Footer */
+footer {
+    background: var(--color-azul);
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+    margin-top: auto;
+}
+
+/* WhatsApp Flotante */
+.btn-wsp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000; 
+    transition: transform 0.3s;
+    animation: latido 2s infinite; 
+}
+
+.btn-wsp:hover {
+    transform: scale(1.1); 
+}
+
+.btn-wsp img {
+    width: 35px;
+    height: 35px;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); box-shadow: 0 0 15px rgba(37, 211, 102, 0.6); }
+    100% { transform: scale(1); }
+}
+
+/* Logos Marcas */
+.logos-marcas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px; 
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.logos-marcas img {
+    height: 90px; 
+    width: auto;
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+.logos-marcas img:hover {
+    transform: scale(1.3); 
+}
+
+/* Testimonios */
+.grid-testimonios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.testimonio-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+    border-left: 5px solid var(--color-azul); 
+}
+
+.comentario {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.cliente strong {
+    display: block;
+    color: var(--color-azul);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.cliente span {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.5rem;
+    margin: 0 15px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--color-rojo); 
+    transform: translateY(-3px); 
+} 
+
+/* Foto Nosotros */
+.foto-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-nosotros {
+    width: 100%; 
+    max-width: 520px; 
+    height: auto; 
+    border-radius: 12px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+}
+
+/* Texto Nosotros Mejorado */
+.grid-nosotros {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 50px; 
+    align-items: center; 
+}
+
+.texto-nosotros p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.15rem;      
+    line-height: 1.9;        
+    color: #555;             
+    margin-bottom: 25px;     
+    text-align: justify;     
+}
+
+.texto-nosotros p:first-of-type {
+    font-size: 1.4rem;           
+    color: var(--color-azul);    
+    font-weight: 500;            
+    line-height: 1.5;            
+    border-left: 5px solid var(--color-rojo); 
+    padding-left: 20px;          
+    margin-bottom: 35px;         
+}
+
+@media (max-width: 768px) {
+    .grid-nosotros {
+        grid-template-columns: 1fr; 
+        gap: 30px;
+    }
+
+    .foto-container {
+        display: flex;
+        justify-content: center;
+    }
+
+    .texto-nosotros p:first-of-type {
+        font-size: 1.2rem;       
+        border-left: 4px solid var(--color-rojo);
+    }
+}
+
+/* Doctores Grid */
+.grid-doctores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 30px;
+}
+
+a.doctor-card {
+    text-decoration: none; 
+    color: inherit;        
+    display: block;        
+    cursor: pointer;       
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+a.doctor-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 30px rgba(42, 56, 144, 0.2); 
+    border-color: var(--color-azul); 
+}
+
+.doctor-foto img {
+    width: 100%;
+    height: 350px; 
+    object-fit: cover; 
+    object-position: top center; 
+}
+
+.foto-henry img {
+    object-fit: contain !important; 
+    background-color: white; 
+    padding-top: 10px; 
+}
+
+.doctor-info {
+    padding: 25px;
+}
+
+.doctor-info h3 {
+    color: var(--color-azul);
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 5px;
+    font-size: 1.5rem;
+}
+
+.especialidad {
+    color: var(--color-rojo); 
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.separador {
+    border: 0;
+    height: 1px;
+    background: #ddd;
+    width: 50px;
+    margin: 15px auto;
+}
+
+.descripcion {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.texto-accion {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: var(--color-rojo); 
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+a.doctor-card:hover .texto-accion {
+    text-decoration: underline; 
+}
+
+/* Ajustes Doctores Móvil */
+@media (max-width: 768px) {
+    a.doctor-card {
+        width: 100%;       
+        max-width: 350px;  
+        margin: 0 auto;    
+    }
+
+    .doctor-foto img {
+        height: 250px; 
+        object-position: top center; 
+    }
+
+    .doctor-info {
+        padding: 15px; 
+    }
+
+    .doctor-info h3 {
+        font-size: 1.3rem; 
+    }
+
+    .especialidad {
+        font-size: 0.8rem; 
+    }
+
+    .descripcion {
+        font-size: 0.9rem; 
+        line-height: 1.5;  
+        text-align: justify; 
+    }
+    
+    .texto-accion {
+        font-size: 0.8rem; 
+    }
+}
+
+/* Preguntas Frecuentes */
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto; 
+}
+
+.faq-item {
+    background: white;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+}
+
+.faq-item summary {
+    padding: 15px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #f9f9f9;
+    list-style: none; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--color-azul);
+}
+
+.faq-item summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-rojo);
+}
+
+.faq-item[open] summary::after {
+    content: '-';
+}
+
+.faq-item p {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    color: #555;
+    margin: 0;
+}
+
+/* Arreglo Títulos Móvil */
+@media (max-width: 768px) {
+    .hero {
+        padding-left: 20px;
+        padding-right: 20px;
+        justify-content: center; 
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem; 
+        word-wrap: break-word; 
+        line-height: 1.2; 
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        font-size: 1.1rem; 
+        max-width: 100%;   
+    }
+    
+    .hero .btn-primary {
+        width: 100%;       
+        display: block;
+        margin-top: 10px;
+    }
+}
+/* --- ESTILOS SECCIÓN "¿POR QUÉ ELEGIRNOS?" --- */
+
+.grid-razones {
+    display: grid;
+    /* EN PC: Crea columnas automáticas (mínimo 300px cada una) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* Espacio entre tarjetas */
+    margin-top: 40px;
+}
+
+.razon-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 15px;
+    text-align: center; /* Centra todo el contenido */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Sombra suave */
+    transition: transform 0.3s ease;
+    border-bottom: 4px solid transparent; /* Preparado para el hover */
+}
+
+/* Efecto al pasar el mouse */
+.razon-card:hover {
+    transform: translateY(-10px); /* La tarjeta flota hacia arriba */
+    border-bottom: 4px solid var(--color-rojo); /* Aparece línea roja abajo */
+}
+
+/* Estilo de los Iconos */
+.icono-razon {
+    background-color: #f0f2f5; /* Círculo gris claro de fondo */
+    width: 80px;
+    height: 80px;
+    border-radius: 50%; /* Lo hace redondo */
+    display: flex;
+    justify-content: center; /* Centra el icono horizontalmente */
+    align-items: center; /* Centra el icono verticalmente */
+    margin: 0 auto 20px; /* Centra el círculo en la tarjeta */
+}
+
+.icono-razon i {
+    font-size: 2rem;
+    color: var(--color-azul); /* Icono azul */
+}
+
+/* Títulos de las tarjetas */
+.razon-card h3 {
+    color: var(--color-azul);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* Texto de las tarjetas */
+.razon-card p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.6;
+}

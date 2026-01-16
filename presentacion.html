@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación de Proyecto | Centro Óptico San José</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- ESTILOS DE LA PRESENTACIÓN --- */
+        :root {
+            --azul: #2A3890;
+            --azul-oscuro: #1a235a;
+            --rojo: #E61818;
+            --blanco: #ffffff;
+            --gris: #f4f4f4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            overflow: hidden; /* Oculta barras de scroll feas */
+        }
+
+        /* Contenedor que hace la magia de las diapositivas */
+        .slides-container {
+            height: 100vh;
+            width: 100%;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory; /* Esto hace que se "pegue" en cada slide */
+            scroll-behavior: smooth;
+        }
+
+        /* Estilo de cada diapositiva */
+        .slide {
+            height: 100vh; /* Ocupa toda la pantalla */
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            scroll-snap-align: start; /* Punto de anclaje */
+            position: relative;
+            text-align: center;
+        }
+
+        /* Fondos alternados */
+        .bg-dark { background: var(--azul-oscuro); }
+        .bg-blue { background: var(--azul); }
+        .bg-white { background: var(--blanco); color: #333; }
+
+        /* Tipografía */
+        h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.1; }
+        h2 { font-size: 2.5rem; margin-bottom: 30px; color: var(--rojo); }
+        h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        p { font-size: 1.2rem; max-width: 800px; margin-bottom: 20px; line-height: 1.6; }
+
+        /* Elementos Decorativos */
+        .linea { width: 100px; height: 5px; background: var(--rojo); margin: 20px auto; }
+        .highlight { color: var(--rojo); font-weight: bold; }
+
+        /* Tabla Comparativa */
+        .tabla-comparativa {
+            background: white;
+            color: #333;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-top: 20px;
+            width: 90%;
+            max-width: 900px;
+        }
+        
+        .tabla-comparativa th, .tabla-comparativa td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .tabla-comparativa th { background: var(--azul); color: white; }
+        .check { color: green; font-size: 1.5rem; }
+        .cross { color: red; font-size: 1.5rem; }
+
+        /* Botones de navegación */
+        .nav-btns {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+        .btn-nav {
+            background: var(--rojo);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin-left: 10px;
+            transition: transform 0.2s;
+        }
+        .btn-nav:hover { transform: scale(1.1); }
+
+        /* Animaciones simples */
+        .fade-in { animation: fadeIn 1s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Ajustes Móvil */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            p { font-size: 1rem; }
+            .tabla-comparativa { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-btns">
+        <button class="btn-nav" onclick="move(-1)"><i class="fas fa-arrow-up"></i></button>
+        <button class="btn-nav" onclick="move(1)"><i class="fas fa-arrow-down"></i></button>
+    </div>
+
+    <div class="slides-container" id="container">
+
+        <section class="slide bg-dark">
+            <div class="fade-in">
+                <p style="text-transform: uppercase; letter-spacing: 3px; color: #aaa;">Presentación: Página web</p>
+                <h1>CENTRO ÓPTICO<br><span style="color: var(--rojo);">SAN JOSÉ</span></h1>
+                <div class="linea"></div>
+            </div>
+        </section>
+
+        <section class="slide bg-blue">
+            <div class="fade-in">
+                <h2>El Objetivo</h2>
+                <p>Muchos pacientes que aun no conocen una óptica en Puno <strong>buscan en Google y decide en segundos.</strong></p>
+                <br>
+                <h3>El Reto:</h3>
+                <p>"Crear una sucursal digital abierta 24/7 que permita agendar citas sin burocracia y cargue rápido incluso con señal lenta."</p>
+            </div>
+        </section>
+
+        <section class="slide bg-white">
+            <div class="fade-in">
+                <h2>Nuestra Ventaja Competitiva</h2>
+                <p>Comparación con el estándar de páginas web en Puno y Perú.</p>
+                
+                <table class="tabla-comparativa">
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Otras Ópticas (Promedio)</th>
+                            <th>Centro Óptico San José</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Velocidad</strong></td>
+                            <td>Lenta (4-8 seg)</td>
+                            <td><strong>Instantánea (< 1 seg)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tecnología</strong></td>
+                            <td>Plantillas Pesadas</td>
+                            <td><strong>Código Puro a Medida</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contacto</strong></td>
+                            <td>Formulario Email</td>
+                            <td><strong>WhatsApp Directo 🚀</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Costo Mensual</strong></td>
+                            <td>Hosting ($$$)</td>
+                            <td><strong>S/ 0.00 (Optimizado)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Móvil</strong></td>
+                            <td>Adaptación Básica</td>
+                            <td><strong>Diseño "Mobile-First"</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="slide bg-dark">
+            <div class="fade-in">
+                <h2>Innovación en UX (experiencia de usuario)</h2>
+                <p>Hemos diseñado la página pensando en <strong>ventas</strong>, no solo en información.</p>
+                
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 30px;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; width: 300px;">
+                        <i class="fab fa-whatsapp" style="font-size: 3rem; color: #25d366; margin-bottom: 10px;"></i>
+                        <h3>Click-to-Chat</h3>
+                        <p style="font-size: 0.9rem;">Eliminamos la fricción. Tocar la foto del doctor abre el chat directo.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; width: 300px;">
+                        <i class="fas fa-bolt" style="font-size: 3rem; color: yellow; margin-bottom: 10px;"></i>
+                        <h3>Ultra Rápida</h3>
+                        <p style="font-size: 0.9rem;">Funciona perfecto incluso con datos móviles básicos en Puno.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide bg-blue">
+            <div class="fade-in">
+                <h2>Valor del Proyecto</h2>
+                <p>Más que un gasto, es un activo digital propio.</p>
+                <br>
+                <ul style="text-align: left; font-size: 1.3rem; line-height: 2;">
+                    <li>✅ <strong>Propiedad Total:</strong> No dependemos de Wix o Facebook.</li>
+                    <li>✅ <strong>Escalable:</strong> Lista para crecer en el futuro.</li>
+                    <li>✅ <strong>Posicionamiento:</strong> Optimizada para aparecer en Google.</li>
+                </ul>
+                <div class="linea"></div>
+                <h3>Clasificación de Mercado: <span class="highlight" style="color: white;">Nivel Profesional / Intermedio-Alto</span></h3>
+            </div>
+        </section>
+
+        <<section class="slide bg-white">
+            <div class="fade-in">
+                <img src="logo.png" alt="Logo" style="height: 220px; width: auto; margin-bottom: 30px;">
+                
+                <h1 style="color: var(--azul);">Gracias</h1>
+                <p>¿Listos para compartir el enlace con el mundo?</p>
+                <br>
+                <a href="index.html" style="background: var(--rojo); color: white; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; box-shadow: 0 5px 15px rgba(230, 24, 24, 0.3); transition: transform 0.3s;">Ir a la Web Oficial</a>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Script simple para navegar entre slides
+        function move(direction) {
+            const container = document.getElementById('container');
+            const height = window.innerHeight;
+            container.scrollBy({ top: height * direction, behavior: 'smooth' });
+        }
+
+        // Permitir usar flechas del teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') move(1);
+            if (e.key === 'ArrowUp') move(-1);
+        });
+    </script>
+</body>
+</html>
